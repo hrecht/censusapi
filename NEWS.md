@@ -1,3 +1,7 @@
+# censusapi 0.10.1
+* Internal: `listCensusApis()` converts `temporal` and `spatial` descriptions to characters. The Census Bureau recently changed these fields to arrays.
+* Updates many examples in documentation to use recent data.
+
 # censusapi 0.10.0
 As of May 12, 2026, the Census Bureau APIs require the use of an API key for retrieving data and metadata.
 

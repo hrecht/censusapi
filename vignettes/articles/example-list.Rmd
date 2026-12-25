@@ -47,7 +47,7 @@ Get total population and median income for places (towns, cities, etc) in Indian
 ```{r}
 acs_income <- getCensus(
 	name = "acs/acs5",
-	vintage = 2023, 
+	vintage = 2024, 
 	vars = c("NAME", "B01001_001E", "B19013_001E"), 
 	region = "place:*",
 	regionin = "state:18")
@@ -96,7 +96,7 @@ Get the number of people who moved in and out of Los Angeles county by their ori
 ```{r}
 flows <- getCensus(
 	name = "acs/flows",
-	vintage = 2019,
+	vintage = 2022,
 	vars = c("MOVEDIN", "MOVEDOUT", "GEOID2", "FULL1_NAME", "FULL2_NAME"),
 	region = "county:037",
 	regionin = "state:06")
@@ -151,7 +151,7 @@ head(ase_cscbo)
 
 ## Annual Survey of Manufactures
 
-[Annual Survey of Manufactures documentation](https://www.census.gov/data/developers/data-sets/Annual-Survey-of-Manufactures.html)
+[Annual Survey of Manufactures documentation](https://www.census.gov/data/developers/data-sets/asm-timeseries.html)
 
 ```{r}
 asm_state <- getCensus(
@@ -195,7 +195,7 @@ For Census tracts in a single county, get the rate of individuals with zero comp
 ```{r}
 cre <- getCensus(
 	name = "cre",
-	vintage = 2022,
+	vintage = 2024,
 	vars = c("PRED0_PE", "PRED12_PE", "PRED3_PE"),
 	region = "tract:*",
 	regionin = "state:01&county:001")
@@ -214,7 +214,7 @@ Get employment data for the construction industry.
 ```{r}
 cbp <- getCensus(
 	name = "cbp",
-	vintage = 2021,
+	vintage = 2023,
 	vars = c("EMP", "ESTAB"),
 	region = "state:*",
 	NAICS2017 = 23)
@@ -225,24 +225,11 @@ Get the number of companies and employees at organizations with more than 1,000 
 ```{r}
 cbp_large_companies <- getCensus(
 	name = "cbp",
-	vintage = 2021,
+	vintage = 2023,
 	vars = c("NAME", "EMP", "ESTAB"),
 	region = "state:*",
 	EMPSZES = 260)
 head(cbp_large_companies)
-```
-
-### Zip Codes Business Patterns
-
-[Zip Codes Business Patterns documentation](https://www.census.gov/data/developers/data-sets/cbp-nonemp-zbp/zbp-api.html)
-
-```{r}
-zbp_2018 <- getCensus(
-	name = "zbp",
-	vintage = 2018,
-	vars = c("EMP", "ESTAB", "EMPSZES"),
-	region = "zipcode:90210")
-head(zbp_2018)
 ```
 
 ### Nonemployer statistics
@@ -253,10 +240,10 @@ Get the number of nonemployer establishments by MSA for sector 54, Professional,
 ```{r}
 nonemp <- getCensus(
 	name = "nonemp",
-	vintage = 2021,
-	vars = c("NAME", "NESTAB", "NAICS2017_LABEL"),
+	vintage = 2024,
+	vars = c("NAME", "NESTAB", "NAICS2022_LABEL"),
 	region = "metropolitan statistical area/micropolitan statistical area:*",
-	NAICS2017 = 54)
+	NAICS2022 = 54)
 head(nonemp)
 ```
 
@@ -404,8 +391,17 @@ head(top_surnames)
 ## Economic Census
 
 [Economic Census documentation](https://www.census.gov/data/developers/data-sets/economic-census.html)
+Endpoint format and options vary by data year. Check the documentation for your vintage of interest.
 
 ```{r}
+ecn_2022 <- getCensus(
+	name = "ecnbasic",
+	vintage = 2022,
+	vars = c("NAME", "EMP"),
+	region = "state:*",
+	NAICS2022 = 54)
+head(ecn_2022)
+
 ewks_2012 <- getCensus(
 	name = "ewks",
 	vintage = 2012,
@@ -432,7 +428,7 @@ eits <- getCensus(
 	name = "timeseries/eits/resconst",
 	vars = c("cell_value", "data_type_code", "time_slot_id", "error_data", "category_code", "seasonally_adj"),
 	region = "us:*",
-	time = "from 2023-01")
+	time = "from 2026-01")
 head(eits)
 ```
 
@@ -446,7 +442,7 @@ sahie <- getCensus(
 	name = "timeseries/healthins/sahie",
 	vars = c("NAME", "IPRCAT", "IPR_DESC", "PCTUI_PT"),
 	region = "county:*",
-	time = 2022)
+	time = 2024)
 head(sahie)
 ```
 
@@ -467,7 +463,7 @@ sahie_adults <- getCensus(
 	name = "timeseries/healthins/sahie",
 	vars = c("NAME", "PCTUI_PT", "RACECAT", "RACE_DESC"), 
 	region = "state:*", 
-	time = 2022,
+	time = 2024,
 	IPRCAT = 5,
 	AGECAT = 1)
 head(sahie_adults)
@@ -538,26 +534,19 @@ head(imports)
 
 [Population Estimates documentation](https://www.census.gov/data/developers/data-sets/popest-popproj/popest.html)
 
-PEP data from 2022 and beyond is not currently available via API. You can download the latest data files from the [PEP webpage](https://www.census.gov/programs-surveys/popest.html).
+As of late 2026, recent and upcoming PEP releases are being published to the API months after release. Not all geography levels of recent PEP data are available via API. You can download the latest data files from the [PEP webpage](https://www.census.gov/programs-surveys/popest.html).
 
-Get the 2021 vintage population estimates for states for 2020 and 2021.
+Get total, Hispanic and non-Hispanic populations by county.
+
 ```{r}
 popest <- getCensus(
-	name = "pep/population",
-	vintage = 2021,
-	vars = c("POP_2020","POP_2021"),
-	region = "state:*")
+	name = "pep/charv",
+	vintage = 2025,
+	vars = c("NAME", "POP", "HISP", "HISP_DESC"),
+	YEAR = 2025,
+	region = "county:*",
+	regionin = "state:01")
 head(popest)
-```
-
-```{r}
-popest_housing <- getCensus(
-	name = "pep/housing",
-	vintage = 2018,
-	vars = c("DATE_CODE", "DATE_DESC", "HUEST"),
-	region = "county:195",
-	regionin = "state:02")
-head(popest_housing)
 ```
 
 ### Population Projections
@@ -597,7 +586,7 @@ saipe <- getCensus(
 	name = "timeseries/poverty/saipe",
 	vars = c("NAME", "SAEPOVRT0_17_PT", "SAEPOVRTALL_PT"),
 	region = "state:*",
-	time = 2023)
+	time = 2025)
 head(saipe)
 ```
 
@@ -620,25 +609,22 @@ saipe_schools <- getCensus(
 	vars = c("SD_NAME", "SAEPOV5_17V_PT", "SAEPOVRAT5_17RV_PT"),
 	region = "school district (unified):*",
 	regionin = "state:25",
-	time = 2023)
+	time = 2025)
 head(saipe_schools)
 ```
 
 ## Public Sector Statistics
 
-[Public Sector Statistics documentation](https://www.census.gov/data/developers/data-sets/annual-public-sector-stats.html) 
+[Public Sector: State and Local Government Finances documentation](https://www.census.gov/data/developers/data-sets/govslocalfin.html) 
 
-This endpoint includes data from multiple surveys organized be sure to read the Census Bureau's documentation for variable definitions and labels.
 
-Get expenditures for Public Elementary-Secondary School System Finances for Massachusetts.
+Get state and local government spending by category for Massachusetts.
 ```{r}
 govs <- getCensus(
-	name = "timeseries/govs",
-	vars = c("SVY_COMP_LABEL", "AGG_DESC", "AGG_DESC_LABEL" ,"AMOUNT"),
+	name = "timeseries/govslocalfin",
+	vars = c("AGG_DESC", "AGG_DESC_LABEL", "AMOUNT"),
 	region = "state:25",
-	time = 2021,
-	SVY_COMP = "06",
-	EXPENDTYPE = "001")
+	time = 2024)
 head(govs)
 ```
 
@@ -689,12 +675,13 @@ qwi
 
 [The Planning Database documentation](https://www.census.gov/data/developers/data-sets/planning-database.html)
 
-Get population and 2010 Census mail return rates for block groups in Autauga County, AL.
+Get 2024 ACS population, 2020 Decennial population and 2020 Decennial return rates for block groups in Autauga County, AL.
 ```{r}
 pdb <- getCensus(
 	name = "pdb/blockgroup",
-	vintage = 2018,
-	vars = c("GIDBG", "County_name", "State_name", "Tot_Population_CEN_2010", "Mail_Return_Rate_CEN_2010"),
+	vintage = 2026,
+	vars = c("Tot_Population_ACS_20_24",
+					 "Tot_Population_CEN_2020", "return_rate_cen_2020"),
 	region = "block group:*",
 	regionin = "state:01+county:001")
 head(pdb)

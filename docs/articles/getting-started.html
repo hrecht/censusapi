@@ -7,8 +7,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <title>Getting started with censusapi • censusapi</title>
 <script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<link href="../deps/bootstrap-5.3.1/bootstrap.min.css" rel="stylesheet">
-<script src="../deps/bootstrap-5.3.1/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
+<link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
+<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Getting started with censusapi">
 <meta name="description" content="If you're new to censusapi, start here.
@@ -24,7 +24,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">censusapi</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.10.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.10.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -159,29 +159,28 @@ in the SAHIE API:</p>
 <span></span>
 <span><span class="co"># See the full list of variables</span></span>
 <span><span class="va">sahie_vars</span><span class="op">$</span><span class="va">name</span></span></code></pre></div>
-<pre><code><span><span class="co">#&gt;  [1] "for"        "in"         "ucgid"      "time"       "NIPR_LB90" </span></span>
-<span><span class="co">#&gt;  [6] "NIPR_PT"    "AGECAT"     "GEOID"      "NIC_PT"     "STATE"     </span></span>
-<span><span class="co">#&gt; [11] "RACE_DESC"  "YEAR"       "IPRCAT"     "PCTIC_UB90" "NIPR_MOE"  </span></span>
-<span><span class="co">#&gt; [16] "PCTUI_LB90" "NIC_MOE"    "US"         "COUNTY"     "PCTUI_MOE" </span></span>
-<span><span class="co">#&gt; [21] "NUI_UB90"   "NIC_UB90"   "NUI_MOE"    "SEXCAT"     "PCTIC_LB90"</span></span>
-<span><span class="co">#&gt; [26] "PCTUI_PT"   "PCTUI_UB90" "NUI_PT"     "STABREV"    "AGE_DESC"  </span></span>
-<span><span class="co">#&gt; [31] "NAME"       "NIC_LB90"   "PCTIC_PT"   "PCTIC_MOE"  "IPR_DESC"  </span></span>
-<span><span class="co">#&gt; [36] "NIPR_UB90"  "NUI_LB90"   "GEOCAT"     "SEX_DESC"   "RACECAT"</span></span></code></pre>
+<pre><code><span><span class="co">#&gt;  [1] "for"        "in"         "time"       "NIPR_LB90"  "NIPR_PT"   </span></span>
+<span><span class="co">#&gt;  [6] "AGECAT"     "NIC_PT"     "GEOID"      "STATE"      "RACE_DESC" </span></span>
+<span><span class="co">#&gt; [11] "YEAR"       "IPRCAT"     "PCTIC_UB90" "NIPR_MOE"   "PCTUI_LB90"</span></span>
+<span><span class="co">#&gt; [16] "NIC_MOE"    "US"         "COUNTY"     "NUI_UB90"   "PCTUI_MOE" </span></span>
+<span><span class="co">#&gt; [21] "NIC_UB90"   "NUI_MOE"    "SEXCAT"     "PCTIC_LB90" "PCTUI_PT"  </span></span>
+<span><span class="co">#&gt; [26] "PCTUI_UB90" "NUI_PT"     "STABREV"    "AGE_DESC"   "NAME"      </span></span>
+<span><span class="co">#&gt; [31] "NIC_LB90"   "PCTIC_PT"   "PCTIC_MOE"  "IPR_DESC"   "NUI_LB90"  </span></span>
+<span><span class="co">#&gt; [36] "NIPR_UB90"  "GEOCAT"     "SEX_DESC"   "RACECAT"</span></span></code></pre>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Full info on the first several variables</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">sahie_vars</span><span class="op">)</span></span></code></pre></div>
 <div class="kable-table">
 <table class="table">
 <colgroup>
-<col width="4%">
-<col width="44%">
-<col width="16%">
-<col width="6%">
-<col width="2%">
-<col width="2%">
-<col width="6%">
-<col width="11%">
-<col width="4%">
+<col width="5%">
+<col width="47%">
+<col width="17%">
+<col width="7%">
+<col width="3%">
+<col width="3%">
+<col width="7%">
+<col width="9%">
 </colgroup>
 <thead><tr class="header">
 <th align="left">name</th>
@@ -191,7 +190,6 @@ in the SAHIE API:</p>
 <th align="left">group</th>
 <th align="left">limit</th>
 <th align="left">predicateOnly</th>
-<th align="left">hasGeoCollectionSupport</th>
 <th align="left">required</th>
 </tr></thead>
 <tbody>
@@ -204,7 +202,6 @@ in the SAHIE API:</p>
 <td align="left">0</td>
 <td align="left">TRUE</td>
 <td align="left">NA</td>
-<td align="left">NA</td>
 </tr>
 <tr class="even">
 <td align="left">in</td>
@@ -215,20 +212,8 @@ in the SAHIE API:</p>
 <td align="left">0</td>
 <td align="left">TRUE</td>
 <td align="left">NA</td>
-<td align="left">NA</td>
 </tr>
 <tr class="odd">
-<td align="left">ucgid</td>
-<td align="left">Uniform Census Geography Identifier clause</td>
-<td align="left">Census API Geography Specification</td>
-<td align="left">ucgid</td>
-<td align="left">N/A</td>
-<td align="left">0</td>
-<td align="left">TRUE</td>
-<td align="left">TRUE</td>
-<td align="left">NA</td>
-</tr>
-<tr class="even">
 <td align="left">time</td>
 <td align="left">ISO-8601 Date/Time value</td>
 <td align="left">Census API Date/Time Specification</td>
@@ -236,10 +221,9 @@ in the SAHIE API:</p>
 <td align="left">N/A</td>
 <td align="left">0</td>
 <td align="left">TRUE</td>
-<td align="left">NA</td>
 <td align="left">true</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">NIPR_LB90</td>
 <td align="left">Number in Demographic Group for Selected Income Range,
 Upper Bound for 90% Confidence Interval</td>
@@ -249,9 +233,8 @@ Upper Bound for 90% Confidence Interval</td>
 <td align="left">0</td>
 <td align="left">NA</td>
 <td align="left">NA</td>
-<td align="left">NA</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">NIPR_PT</td>
 <td align="left">Number in Demographic Group for Selected Income Range,
 Estimate</td>
@@ -261,7 +244,16 @@ Estimate</td>
 <td align="left">0</td>
 <td align="left">NA</td>
 <td align="left">NA</td>
+</tr>
+<tr class="even">
+<td align="left">AGECAT</td>
+<td align="left">Age Category</td>
 <td align="left">NA</td>
+<td align="left">string</td>
+<td align="left">N/A</td>
+<td align="left">0</td>
+<td align="left">NA</td>
+<td align="left">default displayed</td>
 </tr>
 </tbody>
 </table>
@@ -338,7 +330,7 @@ counties.</p>
 <span>    name <span class="op">=</span> <span class="st">"timeseries/healthins/sahie"</span>,</span>
 <span>    vars <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"NAME"</span>, <span class="st">"PCTUI_PT"</span>, <span class="st">"NUI_PT"</span><span class="op">)</span>, </span>
 <span>    region <span class="op">=</span> <span class="st">"county:*"</span>, </span>
-<span>    time <span class="op">=</span> <span class="fl">2022</span><span class="op">)</span></span>
+<span>    time <span class="op">=</span> <span class="fl">2024</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">sahie_counties</span><span class="op">)</span></span></code></pre></div>
 <div class="kable-table">
 <table class="table">
@@ -352,52 +344,52 @@ counties.</p>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td align="right">2022</td>
+<td align="right">2024</td>
 <td align="left">01</td>
 <td align="left">001</td>
 <td align="left">Autauga County, AL</td>
-<td align="right">8.2</td>
-<td align="right">4053</td>
+<td align="right">8.1</td>
+<td align="right">4094</td>
 </tr>
 <tr class="even">
-<td align="right">2022</td>
+<td align="right">2024</td>
 <td align="left">01</td>
 <td align="left">003</td>
 <td align="left">Baldwin County, AL</td>
-<td align="right">10.2</td>
-<td align="right">19478</td>
+<td align="right">9.5</td>
+<td align="right">19236</td>
 </tr>
 <tr class="odd">
-<td align="right">2022</td>
+<td align="right">2024</td>
 <td align="left">01</td>
 <td align="left">005</td>
 <td align="left">Barbour County, AL</td>
-<td align="right">12.1</td>
-<td align="right">2025</td>
+<td align="right">11.5</td>
+<td align="right">1864</td>
 </tr>
 <tr class="even">
-<td align="right">2022</td>
+<td align="right">2024</td>
 <td align="left">01</td>
 <td align="left">007</td>
 <td align="left">Bibb County, AL</td>
-<td align="right">10.8</td>
-<td align="right">1758</td>
+<td align="right">11.4</td>
+<td align="right">1841</td>
 </tr>
 <tr class="odd">
-<td align="right">2022</td>
+<td align="right">2024</td>
+<td align="left">01</td>
+<td align="left">009</td>
+<td align="left">Blount County, AL</td>
+<td align="right">12.7</td>
+<td align="right">6174</td>
+</tr>
+<tr class="even">
+<td align="right">2024</td>
 <td align="left">01</td>
 <td align="left">011</td>
 <td align="left">Bullock County, AL</td>
-<td align="right">11.4</td>
-<td align="right">753</td>
-</tr>
-<tr class="even">
-<td align="right">2022</td>
-<td align="left">01</td>
-<td align="left">013</td>
-<td align="left">Butler County, AL</td>
-<td align="right">10.4</td>
-<td align="right">1479</td>
+<td align="right">13.2</td>
+<td align="right">808</td>
 </tr>
 </tbody>
 </table>
@@ -412,7 +404,7 @@ get uninsured rates by income group, <code>IPRCAT</code>.</p>
 <span>    vars <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"NAME"</span>, <span class="st">"IPRCAT"</span>, <span class="st">"IPR_DESC"</span>, <span class="st">"PCTUI_PT"</span><span class="op">)</span>, </span>
 <span>    region <span class="op">=</span> <span class="st">"county:*"</span>, </span>
 <span>    regionin <span class="op">=</span> <span class="st">"state:51"</span>, </span>
-<span>    time <span class="op">=</span> <span class="fl">2022</span><span class="op">)</span></span>
+<span>    time <span class="op">=</span> <span class="fl">2024</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">sahie_virginia</span>, head <span class="op">=</span> <span class="fl">12L</span><span class="op">)</span></span></code></pre></div>
 <div class="kable-table">
 <table class="table">
@@ -436,58 +428,58 @@ get uninsured rates by income group, <code>IPRCAT</code>.</p>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td align="right">2022</td>
+<td align="right">2024</td>
 <td align="left">51</td>
 <td align="left">001</td>
 <td align="left">Accomack County, VA</td>
 <td align="left">0</td>
 <td align="left">All Incomes</td>
-<td align="right">10.9</td>
+<td align="right">14.3</td>
 </tr>
 <tr class="even">
-<td align="right">2022</td>
+<td align="right">2024</td>
 <td align="left">51</td>
 <td align="left">001</td>
 <td align="left">Accomack County, VA</td>
 <td align="left">1</td>
 <td align="left">&lt;= 200% of Poverty</td>
-<td align="right">13.2</td>
+<td align="right">18.2</td>
 </tr>
 <tr class="odd">
-<td align="right">2022</td>
+<td align="right">2024</td>
 <td align="left">51</td>
 <td align="left">001</td>
 <td align="left">Accomack County, VA</td>
 <td align="left">2</td>
 <td align="left">&lt;= 250% of Poverty</td>
-<td align="right">13.4</td>
+<td align="right">18.1</td>
 </tr>
 <tr class="even">
-<td align="right">2022</td>
+<td align="right">2024</td>
 <td align="left">51</td>
 <td align="left">001</td>
 <td align="left">Accomack County, VA</td>
 <td align="left">3</td>
 <td align="left">&lt;= 138% of Poverty</td>
-<td align="right">13.4</td>
+<td align="right">18.6</td>
 </tr>
 <tr class="odd">
-<td align="right">2022</td>
+<td align="right">2024</td>
 <td align="left">51</td>
 <td align="left">001</td>
 <td align="left">Accomack County, VA</td>
 <td align="left">4</td>
 <td align="left">&lt;= 400% of Poverty</td>
-<td align="right">12.7</td>
+<td align="right">16.9</td>
 </tr>
 <tr class="even">
-<td align="right">2022</td>
+<td align="right">2024</td>
 <td align="left">51</td>
 <td align="left">001</td>
 <td align="left">Accomack County, VA</td>
 <td align="left">5</td>
 <td align="left">138% to 400% of Poverty</td>
-<td align="right">12.2</td>
+<td align="right">15.9</td>
 </tr>
 </tbody>
 </table>
@@ -643,6 +635,13 @@ Bureau website</a>.</p>
 <td align="left">089</td>
 <td align="left">DeKalb County, GA</td>
 <td align="right">13.4</td>
+</tr>
+<tr class="odd">
+<td align="right">2024</td>
+<td align="left">13</td>
+<td align="left">089</td>
+<td align="left">DeKalb County, GA</td>
+<td align="right">14.5</td>
 </tr>
 </tbody>
 </table>
@@ -841,6 +840,15 @@ California expanded Medicaid.</p>
 <td align="left">Los Angeles County, CA</td>
 <td align="right">12.3</td>
 <td align="right">189311</td>
+<td align="left">3</td>
+</tr>
+<tr class="odd">
+<td align="right">2024</td>
+<td align="left">06</td>
+<td align="left">037</td>
+<td align="left">Los Angeles County, CA</td>
+<td align="right">11.4</td>
+<td align="right">171546</td>
 <td align="left">3</td>
 </tr>
 </tbody>
@@ -1102,7 +1110,7 @@ defined by the Census Bureau and are included as a column in
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">apis</span><span class="op">$</span><span class="va">type</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;  Aggregate  Microdata Timeseries </span></span>
-<span><span class="co">#&gt;        735        953         93</span></span></code></pre>
+<span><span class="co">#&gt;        762        965         71</span></span></code></pre>
 <p>Most users will work with summary data, either aggregate or
 timeseries. Summary data contains pre-calculated numbers or percentages
 for a given statistic — like the number of children in a state or the
@@ -4119,7 +4127,7 @@ but using the groups is much easier.</p>
 <div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">acs_income_group</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/getCensus.html">getCensus</a></span><span class="op">(</span></span>
 <span>    name <span class="op">=</span> <span class="st">"acs/acs5"</span>, </span>
-<span>    vintage <span class="op">=</span> <span class="fl">2023</span>, </span>
+<span>    vintage <span class="op">=</span> <span class="fl">2024</span>, </span>
 <span>    vars <span class="op">=</span> <span class="st">"group(B19013)"</span>, </span>
 <span>    region <span class="op">=</span> <span class="st">"place:*"</span>, </span>
 <span>    regionin <span class="op">=</span> <span class="st">"state:01"</span><span class="op">)</span></span>
@@ -4150,19 +4158,19 @@ but using the groups is much easier.</p>
 <tr class="odd">
 <td align="left">01</td>
 <td align="left">00100</td>
-<td align="right">-666666666</td>
-<td align="left">-</td>
-<td align="right">-222222222</td>
-<td align="left">**</td>
+<td align="right">115388</td>
+<td align="left">NA</td>
+<td align="right">84211</td>
+<td align="left">NA</td>
 <td align="left">1600000US0100100</td>
 <td align="left">Abanda CDP, Alabama</td>
 </tr>
 <tr class="even">
 <td align="left">01</td>
 <td align="left">00124</td>
-<td align="right">32778</td>
+<td align="right">31712</td>
 <td align="left">NA</td>
-<td align="right">11920</td>
+<td align="right">8034</td>
 <td align="left">NA</td>
 <td align="left">1600000US0100124</td>
 <td align="left">Abbeville city, Alabama</td>
@@ -4170,9 +4178,9 @@ but using the groups is much easier.</p>
 <tr class="odd">
 <td align="left">01</td>
 <td align="left">00460</td>
-<td align="right">60564</td>
+<td align="right">62500</td>
 <td align="left">NA</td>
-<td align="right">12019</td>
+<td align="right">10129</td>
 <td align="left">NA</td>
 <td align="left">1600000US0100460</td>
 <td align="left">Adamsville city, Alabama</td>
@@ -4180,9 +4188,9 @@ but using the groups is much easier.</p>
 <tr class="even">
 <td align="left">01</td>
 <td align="left">00484</td>
-<td align="right">54911</td>
+<td align="right">56384</td>
 <td align="left">NA</td>
-<td align="right">10545</td>
+<td align="right">9245</td>
 <td align="left">NA</td>
 <td align="left">1600000US0100484</td>
 <td align="left">Addison town, Alabama</td>
@@ -4190,9 +4198,9 @@ but using the groups is much easier.</p>
 <tr class="odd">
 <td align="left">01</td>
 <td align="left">00676</td>
-<td align="right">43375</td>
+<td align="right">34107</td>
 <td align="left">NA</td>
-<td align="right">28122</td>
+<td align="right">26809</td>
 <td align="left">NA</td>
 <td align="left">1600000US0100676</td>
 <td align="left">Akron town, Alabama</td>
@@ -4200,9 +4208,9 @@ but using the groups is much easier.</p>
 <tr class="even">
 <td align="left">01</td>
 <td align="left">00820</td>
-<td align="right">90163</td>
+<td align="right">91357</td>
 <td align="left">NA</td>
-<td align="right">5451</td>
+<td align="right">5410</td>
 <td align="left">NA</td>
 <td align="left">1600000US0100820</td>
 <td align="left">Alabaster city, Alabama</td>
@@ -4374,7 +4382,7 @@ articles</a>.</p>
 </div>
 
 <div class="pkgdown-footer-right">
-  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.0.</p>
+  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1.</p>
 </div>
 
     </footer>

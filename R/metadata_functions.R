@@ -124,6 +124,27 @@ listCensusApis <- function(name = NULL,
 		datasets$type <- ifelse(datasets$isTimeseries %in% TRUE, "Timeseries", datasets$type)
 	}
 
+
+	# Unlist metadata list col where value is now stored in description field
+	unlist_col <- function(df, coln) {
+		# If list column detected, return description field
+		if (inherits(df[[coln]], "list")) {
+			df$col2 <- sapply(df[[coln]], function(x) x[["description"]])
+			df$col2 <- unlist(lapply(df$col2, function(x) ifelse(is.null(x), NA, x)))
+
+			df <- df[ , !names(df) %in% c(coln)]
+			names(df)[names(df) == "col2"] <- coln
+			return(df)
+		} else {
+			# Otherwise do nothing
+			return(df)
+
+		}
+	}
+
+	datasets <- unlist_col(datasets, "temporal")
+	datasets <- unlist_col(datasets, "spatial")
+
 	# Keep only valuable columns - many are not useful (empty or the same for all datasets)
 	if ("vintage" %in% colnames(datasets)) {
 		dt <- datasets[, c("title", "name", "vintage", "type", "temporal",

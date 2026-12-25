@@ -1,5 +1,5 @@
 Package: censusapi
-Version: 0.10.0
+Version: 0.10.1
 Title: Retrieve Data from the Census APIs
 Authors@R: person("Hannah", "Recht", email = "censusapi.rstats@gmail.com", role = c("aut", "cre"))
 Description: A wrapper for the U.S. Census Bureau APIs that returns data frames of 
@@ -21,4 +21,4 @@ Suggests:
     rmarkdown
 Encoding: UTF-8
 VignetteBuilder: knitr
-Config/roxygen2/version: 8.0.0
+Config/roxygen2/version: 8.1.2
